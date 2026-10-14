@@ -1,0 +1,23 @@
+{
+  "cxxNamespace": ["nitromedia"],
+  "ios": {
+    "iosModuleName": "NitroMedia"
+  },
+  "android": {
+    "androidNamespace": ["nitromedia"],
+    "androidCxxLibName": "nitromedia"
+  },
+  "autolinking": {
+    "NitroMedia": {
+      "ios": {
+        "language": "swift",
+        "implementationClassName": "NitroMedia"
+      },
+      "android": {
+        "language": "kotlin",
+        "implementationClassName": "NitroMedia"
+      }
+    }
+  },
+  "ignorePaths": ["node_modules"]
+}
