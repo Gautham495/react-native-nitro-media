@@ -1,6 +1,6 @@
 {
   "name": "react-native-nitro-media",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "description": "Probe, compress, and write metadata for audio, video, and images on React Native. Built on Nitro Modules.",
   "main": "./lib/module/index.js",
   "types": "./lib/typescript/src/index.d.ts",
