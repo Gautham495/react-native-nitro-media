@@ -1,27 +1,11 @@
 buildscript {
-  ext.NitroMedia = [
-    kotlinVersion: "2.0.21",
-    minSdkVersion: 24,
-    compileSdkVersion: 36
-  ]
-
-  ext.getExtOrDefault = { prop ->
-    if (rootProject.ext.has(prop)) {
-      return rootProject.ext.get(prop)
-    }
-
-    return NitroMedia[prop]
-  }
-
   repositories {
     google()
     mavenCentral()
   }
 
   dependencies {
-    classpath "com.android.tools.build:gradle:8.7.2"
-    // noinspection DifferentKotlinGradleVersion
-    classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:${getExtOrDefault('kotlinVersion')}"
+    classpath "com.android.tools.build:gradle:9.3.1"
   }
 }
 
@@ -30,28 +14,65 @@ def reactNativeArchitectures() {
   return value ? value.split(",") : ["armeabi-v7a", "x86", "x86_64", "arm64-v8a"]
 }
 
-apply plugin: "com.android.library"
-
-if (project.extensions.findByName("kotlin") == null) {
-  apply plugin: "kotlin-android"
+// MP3 encoding is OFF by default. It needs LAME, which is LGPL, so nothing of
+// it is compiled or packaged unless the app sets, in its own gradle.properties:
+//
+//   NitroMedia_enableMp3=true
+//
+// See README "MP3 is opt-in".
+def isMp3Enabled() {
+  return rootProject.findProperty("NitroMedia_enableMp3")?.toString() == "true"
 }
 
-apply from: '../nitrogen/generated/android/nitromedia+autolinking.gradle'
+def isNewArchitectureEnabled() {
+  return rootProject.hasProperty("newArchEnabled") && rootProject.getProperty("newArchEnabled") == "true"
+}
 
-apply plugin: "com.facebook.react"
+apply plugin: "com.android.library"
+apply plugin: 'org.jetbrains.kotlin.android'
+apply from: '../nitrogen/generated/android/NitroMedia+autolinking.gradle'
+apply from: "./fix-prefab.gradle"
+
+if (isNewArchitectureEnabled()) {
+  apply plugin: "com.facebook.react"
+}
+
+react {
+  jsRootDir = file("../src/")
+  libraryName = "NitroMediaSpec"
+  codegenJavaPackageName = "com.margelo.nitro.media"
+}
+
+def getExtOrDefault(name) {
+  return rootProject.ext.has(name) ? rootProject.ext.get(name) : project.properties["NitroMedia_" + name]
+}
+
+def getExtOrIntegerDefault(name) {
+  return rootProject.ext.has(name) ? rootProject.ext.get(name) : (project.properties["NitroMedia_" + name]).toInteger()
+}
 
 android {
-  namespace "com.margelo.nitro.nitromedia"
+  namespace "com.margelo.nitro.media"
 
-  compileSdkVersion getExtOrDefault("compileSdkVersion")
+  ndkVersion getExtOrDefault("ndkVersion")
+  compileSdkVersion getExtOrIntegerDefault("compileSdkVersion")
 
   defaultConfig {
-    minSdkVersion getExtOrDefault("minSdkVersion")
+    minSdkVersion getExtOrIntegerDefault("minSdkVersion")
+    targetSdkVersion getExtOrIntegerDefault("targetSdkVersion")
+    buildConfigField "boolean", "IS_NEW_ARCHITECTURE_ENABLED", isNewArchitectureEnabled().toString()
+    buildConfigField "boolean", "MP3_ENABLED", isMp3Enabled().toString()
+
+    // R8 rules that consumer apps inherit.
+    consumerProguardFiles "consumer-rules.pro"
 
     externalNativeBuild {
       cmake {
-        cppFlags "-frtti -fexceptions -Wall -fstack-protector-all"
-        arguments "-DANDROID_STL=c++_shared", "-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON"
+        cppFlags "-frtti -fexceptions -Wall -Wextra -fstack-protector-all"
+        // FLEXIBLE_PAGE_SIZES makes every .so built here 16 KB page-size compatible.
+        arguments "-DANDROID_STL=c++_shared",
+                  "-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON",
+                  "-DNITRO_MEDIA_MP3=${isMp3Enabled() ? 'ON' : 'OFF'}"
         abiFilters (*reactNativeArchitectures())
 
         buildTypes {
@@ -66,55 +87,91 @@ android {
     }
   }
 
-  if (rootProject.ext.has("ndkVersion")) {
-    ndkVersion rootProject.ext.ndkVersion
-  }
-
   externalNativeBuild {
     cmake {
       path "CMakeLists.txt"
     }
   }
 
-  packaging {
-    resources {
-      excludes += [
-        "META-INF",
-        "META-INF/**"
-      ]
-    }
-
-    jniLibs {
-      excludes += [
-        "**/libc++_shared.so",
-        "**/libfbjni.so",
-        "**/libjsi.so",
-        "**/libfolly_json.so",
-        "**/libfolly_runtime.so",
-        "**/libglog.so",
-        "**/libhermes.so",
-        "**/libhermes-executor-debug.so",
-        "**/libhermes_executor.so",
-        "**/libreactnative.so",
-        "**/libreactnativejni.so",
-        "**/libturbomodulejsijni.so",
-        "**/libreact_nativemodule_core.so",
-        "**/libjscexecutor.so"
-      ]
-    }
+  packagingOptions {
+    excludes = [
+            "META-INF",
+            "META-INF/**",
+            "**/libc++_shared.so",
+            "**/libNitroModules.so",
+            "**/libfbjni.so",
+            "**/libjsi.so",
+            "**/libfolly_json.so",
+            "**/libfolly_runtime.so",
+            "**/libglog.so",
+            "**/libhermes.so",
+            "**/libhermes-executor-debug.so",
+            "**/libhermes_executor.so",
+            "**/libreactnative.so",
+            "**/libreactnativejni.so",
+            "**/libturbomodulejsijni.so",
+            "**/libreact_nativemodule_core.so",
+            "**/libjscexecutor.so"
+    ]
   }
 
   buildFeatures {
+    buildConfig true
     prefab true
   }
 
+  buildTypes {
+    release {
+      minifyEnabled false
+    }
+  }
+
+  lintOptions {
+    disable "GradleCompatible"
+  }
+
   compileOptions {
-    sourceCompatibility JavaVersion.VERSION_17
-    targetCompatibility JavaVersion.VERSION_17
+    sourceCompatibility JavaVersion.VERSION_1_8
+    targetCompatibility JavaVersion.VERSION_1_8
+  }
+
+  sourceSets {
+    main {
+      if (isNewArchitectureEnabled()) {
+        java.srcDirs += [
+          // React Codegen files
+          "${project.buildDir}/generated/source/codegen/java"
+        ]
+      }
+    }
   }
 }
 
+repositories {
+  mavenCentral()
+  google()
+}
+
 dependencies {
-  implementation "com.facebook.react:react-android"
+  // For < 0.71, this will be from the local maven repo
+  // For > 0.71, this will be replaced by `com.facebook.react:react-android:$version` by react gradle plugin
+  //noinspection GradleDynamicVersion
+  implementation "com.facebook.react:react-native:+"
+
+  // Add a dependency on NitroModules
   implementation project(":react-native-nitro-modules")
+
+  // Coroutines (Promise.async, Transformer callbacks bridged to suspend functions).
+  implementation "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0"
+
+  // @Keep / @OptIn
+  implementation "androidx.annotation:annotation:1.10.0"
+
+  // Video + AAC transcoding (hardware MediaCodec under the hood).
+  implementation "androidx.media3:media3-transformer:1.11.1"
+  implementation "androidx.media3:media3-effect:1.11.1"
+  implementation "androidx.media3:media3-common:1.11.1"
+
+  // EXIF read (JPEG/PNG/WebP/HEIF/AVIF) and write (JPEG/PNG/WebP).
+  implementation "androidx.exifinterface:exifinterface:1.4.2"
 }

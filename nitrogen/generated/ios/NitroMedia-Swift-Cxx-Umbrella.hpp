@@ -8,14 +8,57 @@
 #pragma once
 
 // Forward declarations of C++ defined types
-// Forward declaration of `HybridNitroMediaSpec` to properly resolve imports.
-namespace margelo::nitro::nitromedia { class HybridNitroMediaSpec; }
+// Forward declaration of `AudioCodec` to properly resolve imports.
+namespace margelo::nitro::media { enum class AudioCodec; }
+// Forward declaration of `AudioCompressOptions` to properly resolve imports.
+namespace margelo::nitro::media { struct AudioCompressOptions; }
+// Forward declaration of `AudioProbe` to properly resolve imports.
+namespace margelo::nitro::media { struct AudioProbe; }
+// Forward declaration of `CompressResult` to properly resolve imports.
+namespace margelo::nitro::media { struct CompressResult; }
+// Forward declaration of `GpsInfo` to properly resolve imports.
+namespace margelo::nitro::media { struct GpsInfo; }
+// Forward declaration of `HybridMediaSpec` to properly resolve imports.
+namespace margelo::nitro::media { class HybridMediaSpec; }
+// Forward declaration of `ImageCompressOptions` to properly resolve imports.
+namespace margelo::nitro::media { struct ImageCompressOptions; }
+// Forward declaration of `ImageFormat` to properly resolve imports.
+namespace margelo::nitro::media { enum class ImageFormat; }
+// Forward declaration of `ImageProbe` to properly resolve imports.
+namespace margelo::nitro::media { struct ImageProbe; }
+// Forward declaration of `VideoCodec` to properly resolve imports.
+namespace margelo::nitro::media { enum class VideoCodec; }
+// Forward declaration of `VideoCompressOptions` to properly resolve imports.
+namespace margelo::nitro::media { struct VideoCompressOptions; }
+// Forward declaration of `VideoContainer` to properly resolve imports.
+namespace margelo::nitro::media { enum class VideoContainer; }
+// Forward declaration of `VideoProbe` to properly resolve imports.
+namespace margelo::nitro::media { struct VideoProbe; }
+// Forward declaration of `WritableImageMetadata` to properly resolve imports.
+namespace margelo::nitro::media { struct WritableImageMetadata; }
 
 // Include C++ defined types
-#include "HybridNitroMediaSpec.hpp"
+#include "AudioCodec.hpp"
+#include "AudioCompressOptions.hpp"
+#include "AudioProbe.hpp"
+#include "CompressResult.hpp"
+#include "GpsInfo.hpp"
+#include "HybridMediaSpec.hpp"
+#include "ImageCompressOptions.hpp"
+#include "ImageFormat.hpp"
+#include "ImageProbe.hpp"
+#include "VideoCodec.hpp"
+#include "VideoCompressOptions.hpp"
+#include "VideoContainer.hpp"
+#include "VideoProbe.hpp"
+#include "WritableImageMetadata.hpp"
+#include <NitroModules/Promise.hpp>
 #include <NitroModules/Result.hpp>
 #include <exception>
+#include <functional>
 #include <memory>
+#include <optional>
+#include <string>
 
 // C++ helpers for Swift
 #include "NitroMedia-Swift-Cxx-Bridge.hpp"
@@ -27,8 +70,8 @@ namespace margelo::nitro::nitromedia { class HybridNitroMediaSpec; }
 #include <NitroModules/DateToChronoDate.hpp>
 
 // Forward declarations of Swift defined types
-// Forward declaration of `HybridNitroMediaSpec_cxx` to properly resolve imports.
-namespace NitroMedia { class HybridNitroMediaSpec_cxx; }
+// Forward declaration of `HybridMediaSpec_cxx` to properly resolve imports.
+namespace NitroMedia { class HybridMediaSpec_cxx; }
 
 // Include Swift defined types
 #if __has_include("NitroMedia-Swift.h")

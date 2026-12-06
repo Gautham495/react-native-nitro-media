@@ -10,7 +10,7 @@
 #import "NitroMedia-Swift-Cxx-Umbrella.hpp"
 #import <type_traits>
 
-#include "HybridNitroMediaSpecSwift.hpp"
+#include "HybridMediaSpecSwift.hpp"
 
 @interface NitroMediaAutolinking : NSObject
 @end
@@ -19,12 +19,12 @@
 
 + (void) load {
   using namespace margelo::nitro;
-  using namespace margelo::nitro::nitromedia;
+  using namespace margelo::nitro::media;
 
   HybridObjectRegistry::registerHybridObjectConstructor(
-    "NitroMedia",
+    "Media",
     []() -> std::shared_ptr<HybridObject> {
-      std::shared_ptr<HybridNitroMediaSpec> hybridObject = NitroMedia::NitroMediaAutolinking::createNitroMedia();
+      std::shared_ptr<HybridMediaSpec> hybridObject = NitroMedia::NitroMediaAutolinking::createMedia();
       return hybridObject;
     }
   );

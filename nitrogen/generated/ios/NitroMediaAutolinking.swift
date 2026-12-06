@@ -10,11 +10,11 @@ import NitroModules
 // TODO: Use empty enums once Swift supports exporting them as namespaces
 //       See: https://github.com/swiftlang/swift/pull/83616
 public final class NitroMediaAutolinking {
-  public typealias bridge = margelo.nitro.nitromedia.bridge.swift
+  public typealias bridge = margelo.nitro.media.bridge.swift
 
-  public static func createNitroMedia() -> bridge.std__shared_ptr_HybridNitroMediaSpec_ {
-    let hybridObject = NitroMedia()
-    return { () -> bridge.std__shared_ptr_HybridNitroMediaSpec_ in
+  public static func createMedia() -> bridge.std__shared_ptr_HybridMediaSpec_ {
+    let hybridObject = HybridMedia()
+    return { () -> bridge.std__shared_ptr_HybridMediaSpec_ in
       let __cxxWrapped = hybridObject.getCxxWrapper()
       return __cxxWrapped.getCxxPart()
     }()

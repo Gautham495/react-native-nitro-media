@@ -1,7 +1,7 @@
 {
   "name": "react-native-nitro-media",
-  "version": "0.1.0",
-  "description": "TBD",
+  "version": "1.0.0",
+  "description": "Probe, compress, and write metadata for audio, video, and images on React Native. Built on Nitro Modules.",
   "main": "./lib/module/index.js",
   "types": "./lib/typescript/src/index.d.ts",
   "exports": {
@@ -183,5 +183,13 @@
       "vite"
     ],
     "version": "0.63.1"
+  },
+  "codegenConfig": {
+    "name": "NitroMediaSpec",
+    "type": "modules",
+    "jsSrcsDir": "src",
+    "android": {
+      "javaPackageName": "com.margelo.nitro.media"
+    }
   }
 }

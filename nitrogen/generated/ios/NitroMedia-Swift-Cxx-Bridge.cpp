@@ -8,26 +8,82 @@
 #include "NitroMedia-Swift-Cxx-Bridge.hpp"
 
 // Include C++ implementation defined types
-#include "HybridNitroMediaSpecSwift.hpp"
+#include "HybridMediaSpecSwift.hpp"
 #include "NitroMedia-Swift-Cxx-Umbrella.hpp"
 #include <NitroModules/NitroDefines.hpp>
 
-namespace margelo::nitro::nitromedia::bridge::swift {
+namespace margelo::nitro::media::bridge::swift {
 
-  // pragma MARK: std::shared_ptr<HybridNitroMediaSpec>
-  std::shared_ptr<HybridNitroMediaSpec> create_std__shared_ptr_HybridNitroMediaSpec_(void* NON_NULL swiftUnsafePointer) noexcept {
-    NitroMedia::HybridNitroMediaSpec_cxx swiftPart = NitroMedia::HybridNitroMediaSpec_cxx::fromUnsafe(swiftUnsafePointer);
-    return std::make_shared<margelo::nitro::nitromedia::HybridNitroMediaSpecSwift>(swiftPart);
+  // pragma MARK: std::function<void(const ImageProbe& /* result */)>
+  Func_void_ImageProbe create_Func_void_ImageProbe(void* NON_NULL swiftClosureWrapper) noexcept {
+    auto swiftClosure = NitroMedia::Func_void_ImageProbe::fromUnsafe(swiftClosureWrapper);
+    return [swiftClosure = std::move(swiftClosure)](const ImageProbe& result) mutable -> void {
+      swiftClosure.call(result);
+    };
   }
-  void* NON_NULL get_std__shared_ptr_HybridNitroMediaSpec_(std__shared_ptr_HybridNitroMediaSpec_ cppType) {
-    std::shared_ptr<margelo::nitro::nitromedia::HybridNitroMediaSpecSwift> swiftWrapper = std::dynamic_pointer_cast<margelo::nitro::nitromedia::HybridNitroMediaSpecSwift>(cppType);
+  
+  // pragma MARK: std::function<void(const std::exception_ptr& /* error */)>
+  Func_void_std__exception_ptr create_Func_void_std__exception_ptr(void* NON_NULL swiftClosureWrapper) noexcept {
+    auto swiftClosure = NitroMedia::Func_void_std__exception_ptr::fromUnsafe(swiftClosureWrapper);
+    return [swiftClosure = std::move(swiftClosure)](const std::exception_ptr& error) mutable -> void {
+      swiftClosure.call(error);
+    };
+  }
+  
+  // pragma MARK: std::function<void(const VideoProbe& /* result */)>
+  Func_void_VideoProbe create_Func_void_VideoProbe(void* NON_NULL swiftClosureWrapper) noexcept {
+    auto swiftClosure = NitroMedia::Func_void_VideoProbe::fromUnsafe(swiftClosureWrapper);
+    return [swiftClosure = std::move(swiftClosure)](const VideoProbe& result) mutable -> void {
+      swiftClosure.call(result);
+    };
+  }
+  
+  // pragma MARK: std::function<void(const AudioProbe& /* result */)>
+  Func_void_AudioProbe create_Func_void_AudioProbe(void* NON_NULL swiftClosureWrapper) noexcept {
+    auto swiftClosure = NitroMedia::Func_void_AudioProbe::fromUnsafe(swiftClosureWrapper);
+    return [swiftClosure = std::move(swiftClosure)](const AudioProbe& result) mutable -> void {
+      swiftClosure.call(result);
+    };
+  }
+  
+  // pragma MARK: std::function<void(const CompressResult& /* result */)>
+  Func_void_CompressResult create_Func_void_CompressResult(void* NON_NULL swiftClosureWrapper) noexcept {
+    auto swiftClosure = NitroMedia::Func_void_CompressResult::fromUnsafe(swiftClosureWrapper);
+    return [swiftClosure = std::move(swiftClosure)](const CompressResult& result) mutable -> void {
+      swiftClosure.call(result);
+    };
+  }
+  
+  // pragma MARK: std::function<void(double /* fraction */)>
+  Func_void_double create_Func_void_double(void* NON_NULL swiftClosureWrapper) noexcept {
+    auto swiftClosure = NitroMedia::Func_void_double::fromUnsafe(swiftClosureWrapper);
+    return [swiftClosure = std::move(swiftClosure)](double fraction) mutable -> void {
+      swiftClosure.call(fraction);
+    };
+  }
+  
+  // pragma MARK: std::function<void()>
+  Func_void create_Func_void(void* NON_NULL swiftClosureWrapper) noexcept {
+    auto swiftClosure = NitroMedia::Func_void::fromUnsafe(swiftClosureWrapper);
+    return [swiftClosure = std::move(swiftClosure)]() mutable -> void {
+      swiftClosure.call();
+    };
+  }
+  
+  // pragma MARK: std::shared_ptr<HybridMediaSpec>
+  std::shared_ptr<HybridMediaSpec> create_std__shared_ptr_HybridMediaSpec_(void* NON_NULL swiftUnsafePointer) noexcept {
+    NitroMedia::HybridMediaSpec_cxx swiftPart = NitroMedia::HybridMediaSpec_cxx::fromUnsafe(swiftUnsafePointer);
+    return std::make_shared<margelo::nitro::media::HybridMediaSpecSwift>(swiftPart);
+  }
+  void* NON_NULL get_std__shared_ptr_HybridMediaSpec_(std__shared_ptr_HybridMediaSpec_ cppType) {
+    std::shared_ptr<margelo::nitro::media::HybridMediaSpecSwift> swiftWrapper = std::dynamic_pointer_cast<margelo::nitro::media::HybridMediaSpecSwift>(cppType);
     #ifdef NITRO_DEBUG
     if (swiftWrapper == nullptr) [[unlikely]] {
-      throw std::runtime_error("Class \"HybridNitroMediaSpec\" is not implemented in Swift!");
+      throw std::runtime_error("Class \"HybridMediaSpec\" is not implemented in Swift!");
     }
     #endif
-    NitroMedia::HybridNitroMediaSpec_cxx& swiftPart = swiftWrapper->getSwiftPart();
+    NitroMedia::HybridMediaSpec_cxx& swiftPart = swiftWrapper->getSwiftPart();
     return swiftPart.toUnsafe();
   }
 
-} // namespace margelo::nitro::nitromedia::bridge::swift
+} // namespace margelo::nitro::media::bridge::swift

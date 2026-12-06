@@ -8,44 +8,470 @@
 #pragma once
 
 // Forward declarations of C++ defined types
-// Forward declaration of `HybridNitroMediaSpec` to properly resolve imports.
-namespace margelo::nitro::nitromedia { class HybridNitroMediaSpec; }
+// Forward declaration of `AudioCodec` to properly resolve imports.
+namespace margelo::nitro::media { enum class AudioCodec; }
+// Forward declaration of `AudioProbe` to properly resolve imports.
+namespace margelo::nitro::media { struct AudioProbe; }
+// Forward declaration of `CompressResult` to properly resolve imports.
+namespace margelo::nitro::media { struct CompressResult; }
+// Forward declaration of `GpsInfo` to properly resolve imports.
+namespace margelo::nitro::media { struct GpsInfo; }
+// Forward declaration of `HybridMediaSpec` to properly resolve imports.
+namespace margelo::nitro::media { class HybridMediaSpec; }
+// Forward declaration of `ImageFormat` to properly resolve imports.
+namespace margelo::nitro::media { enum class ImageFormat; }
+// Forward declaration of `ImageProbe` to properly resolve imports.
+namespace margelo::nitro::media { struct ImageProbe; }
+// Forward declaration of `VideoCodec` to properly resolve imports.
+namespace margelo::nitro::media { enum class VideoCodec; }
+// Forward declaration of `VideoContainer` to properly resolve imports.
+namespace margelo::nitro::media { enum class VideoContainer; }
+// Forward declaration of `VideoProbe` to properly resolve imports.
+namespace margelo::nitro::media { struct VideoProbe; }
 
 // Forward declarations of Swift defined types
-// Forward declaration of `HybridNitroMediaSpec_cxx` to properly resolve imports.
-namespace NitroMedia { class HybridNitroMediaSpec_cxx; }
+// Forward declaration of `HybridMediaSpec_cxx` to properly resolve imports.
+namespace NitroMedia { class HybridMediaSpec_cxx; }
 
 // Include C++ defined types
-#include "HybridNitroMediaSpec.hpp"
+#include "AudioCodec.hpp"
+#include "AudioProbe.hpp"
+#include "CompressResult.hpp"
+#include "GpsInfo.hpp"
+#include "HybridMediaSpec.hpp"
+#include "ImageFormat.hpp"
+#include "ImageProbe.hpp"
+#include "VideoCodec.hpp"
+#include "VideoContainer.hpp"
+#include "VideoProbe.hpp"
+#include <NitroModules/Promise.hpp>
+#include <NitroModules/PromiseHolder.hpp>
 #include <NitroModules/Result.hpp>
 #include <exception>
+#include <functional>
 #include <memory>
+#include <optional>
+#include <string>
 
 /**
  * Contains specialized versions of C++ templated types so they can be accessed from Swift,
  * as well as helper functions to interact with those C++ types from Swift.
  */
-namespace margelo::nitro::nitromedia::bridge::swift {
+namespace margelo::nitro::media::bridge::swift {
 
-  // pragma MARK: std::shared_ptr<HybridNitroMediaSpec>
+  // pragma MARK: std::optional<std::string>
   /**
-   * Specialized version of `std::shared_ptr<HybridNitroMediaSpec>`.
+   * Specialized version of `std::optional<std::string>`.
    */
-  using std__shared_ptr_HybridNitroMediaSpec_ = std::shared_ptr<HybridNitroMediaSpec>;
-  std::shared_ptr<HybridNitroMediaSpec> create_std__shared_ptr_HybridNitroMediaSpec_(void* NON_NULL swiftUnsafePointer) noexcept;
-  void* NON_NULL get_std__shared_ptr_HybridNitroMediaSpec_(std__shared_ptr_HybridNitroMediaSpec_ cppType);
-  
-  // pragma MARK: std::weak_ptr<HybridNitroMediaSpec>
-  using std__weak_ptr_HybridNitroMediaSpec_ = std::weak_ptr<HybridNitroMediaSpec>;
-  inline std__weak_ptr_HybridNitroMediaSpec_ weakify_std__shared_ptr_HybridNitroMediaSpec_(const std::shared_ptr<HybridNitroMediaSpec>& strong) noexcept { return strong; }
-  
-  // pragma MARK: Result<double>
-  using Result_double_ = Result<double>;
-  inline Result_double_ create_Result_double_(double value) noexcept {
-    return Result<double>::withValue(std::move(value));
+  using std__optional_std__string_ = std::optional<std::string>;
+  inline std::optional<std::string> create_std__optional_std__string_(const std::string& value) noexcept {
+    return std::optional<std::string>(value);
   }
-  inline Result_double_ create_Result_double_(const std::exception_ptr& error) noexcept {
-    return Result<double>::withError(error);
+  inline bool has_value_std__optional_std__string_(const std::optional<std::string>& optional) noexcept {
+    return optional.has_value();
+  }
+  inline std::string get_std__optional_std__string_(const std::optional<std::string>& optional) noexcept {
+    return optional.value();
+  }
+  
+  // pragma MARK: std::optional<double>
+  /**
+   * Specialized version of `std::optional<double>`.
+   */
+  using std__optional_double_ = std::optional<double>;
+  inline std::optional<double> create_std__optional_double_(const double& value) noexcept {
+    return std::optional<double>(value);
+  }
+  inline bool has_value_std__optional_double_(const std::optional<double>& optional) noexcept {
+    return optional.has_value();
+  }
+  inline double get_std__optional_double_(const std::optional<double>& optional) noexcept {
+    return optional.value();
+  }
+  
+  // pragma MARK: std::optional<GpsInfo>
+  /**
+   * Specialized version of `std::optional<GpsInfo>`.
+   */
+  using std__optional_GpsInfo_ = std::optional<GpsInfo>;
+  inline std::optional<GpsInfo> create_std__optional_GpsInfo_(const GpsInfo& value) noexcept {
+    return std::optional<GpsInfo>(value);
+  }
+  inline bool has_value_std__optional_GpsInfo_(const std::optional<GpsInfo>& optional) noexcept {
+    return optional.has_value();
+  }
+  inline GpsInfo get_std__optional_GpsInfo_(const std::optional<GpsInfo>& optional) noexcept {
+    return optional.value();
+  }
+  
+  // pragma MARK: std::shared_ptr<Promise<ImageProbe>>
+  /**
+   * Specialized version of `std::shared_ptr<Promise<ImageProbe>>`.
+   */
+  using std__shared_ptr_Promise_ImageProbe__ = std::shared_ptr<Promise<ImageProbe>>;
+  inline std::shared_ptr<Promise<ImageProbe>> create_std__shared_ptr_Promise_ImageProbe__() noexcept {
+    return Promise<ImageProbe>::create();
+  }
+  inline PromiseHolder<ImageProbe> wrap_std__shared_ptr_Promise_ImageProbe__(std::shared_ptr<Promise<ImageProbe>> promise) noexcept {
+    return PromiseHolder<ImageProbe>(std::move(promise));
+  }
+  
+  // pragma MARK: std::function<void(const ImageProbe& /* result */)>
+  /**
+   * Specialized version of `std::function<void(const ImageProbe&)>`.
+   */
+  using Func_void_ImageProbe = std::function<void(const ImageProbe& /* result */)>;
+  /**
+   * Wrapper class for a `std::function<void(const ImageProbe& / * result * /)>`, this can be used from Swift.
+   */
+  class Func_void_ImageProbe_Wrapper final {
+  public:
+    explicit Func_void_ImageProbe_Wrapper(std::function<void(const ImageProbe& /* result */)>&& func): _function(std::make_unique<std::function<void(const ImageProbe& /* result */)>>(std::move(func))) {}
+    inline void call(ImageProbe result) const noexcept {
+      _function->operator()(result);
+    }
+  private:
+    std::unique_ptr<std::function<void(const ImageProbe& /* result */)>> _function;
+  } SWIFT_NONCOPYABLE;
+  Func_void_ImageProbe create_Func_void_ImageProbe(void* NON_NULL swiftClosureWrapper) noexcept;
+  inline Func_void_ImageProbe_Wrapper wrap_Func_void_ImageProbe(Func_void_ImageProbe value) noexcept {
+    return Func_void_ImageProbe_Wrapper(std::move(value));
+  }
+  
+  // pragma MARK: std::function<void(const std::exception_ptr& /* error */)>
+  /**
+   * Specialized version of `std::function<void(const std::exception_ptr&)>`.
+   */
+  using Func_void_std__exception_ptr = std::function<void(const std::exception_ptr& /* error */)>;
+  /**
+   * Wrapper class for a `std::function<void(const std::exception_ptr& / * error * /)>`, this can be used from Swift.
+   */
+  class Func_void_std__exception_ptr_Wrapper final {
+  public:
+    explicit Func_void_std__exception_ptr_Wrapper(std::function<void(const std::exception_ptr& /* error */)>&& func): _function(std::make_unique<std::function<void(const std::exception_ptr& /* error */)>>(std::move(func))) {}
+    inline void call(std::exception_ptr error) const noexcept {
+      _function->operator()(error);
+    }
+  private:
+    std::unique_ptr<std::function<void(const std::exception_ptr& /* error */)>> _function;
+  } SWIFT_NONCOPYABLE;
+  Func_void_std__exception_ptr create_Func_void_std__exception_ptr(void* NON_NULL swiftClosureWrapper) noexcept;
+  inline Func_void_std__exception_ptr_Wrapper wrap_Func_void_std__exception_ptr(Func_void_std__exception_ptr value) noexcept {
+    return Func_void_std__exception_ptr_Wrapper(std::move(value));
+  }
+  
+  // pragma MARK: std::shared_ptr<Promise<VideoProbe>>
+  /**
+   * Specialized version of `std::shared_ptr<Promise<VideoProbe>>`.
+   */
+  using std__shared_ptr_Promise_VideoProbe__ = std::shared_ptr<Promise<VideoProbe>>;
+  inline std::shared_ptr<Promise<VideoProbe>> create_std__shared_ptr_Promise_VideoProbe__() noexcept {
+    return Promise<VideoProbe>::create();
+  }
+  inline PromiseHolder<VideoProbe> wrap_std__shared_ptr_Promise_VideoProbe__(std::shared_ptr<Promise<VideoProbe>> promise) noexcept {
+    return PromiseHolder<VideoProbe>(std::move(promise));
+  }
+  
+  // pragma MARK: std::function<void(const VideoProbe& /* result */)>
+  /**
+   * Specialized version of `std::function<void(const VideoProbe&)>`.
+   */
+  using Func_void_VideoProbe = std::function<void(const VideoProbe& /* result */)>;
+  /**
+   * Wrapper class for a `std::function<void(const VideoProbe& / * result * /)>`, this can be used from Swift.
+   */
+  class Func_void_VideoProbe_Wrapper final {
+  public:
+    explicit Func_void_VideoProbe_Wrapper(std::function<void(const VideoProbe& /* result */)>&& func): _function(std::make_unique<std::function<void(const VideoProbe& /* result */)>>(std::move(func))) {}
+    inline void call(VideoProbe result) const noexcept {
+      _function->operator()(result);
+    }
+  private:
+    std::unique_ptr<std::function<void(const VideoProbe& /* result */)>> _function;
+  } SWIFT_NONCOPYABLE;
+  Func_void_VideoProbe create_Func_void_VideoProbe(void* NON_NULL swiftClosureWrapper) noexcept;
+  inline Func_void_VideoProbe_Wrapper wrap_Func_void_VideoProbe(Func_void_VideoProbe value) noexcept {
+    return Func_void_VideoProbe_Wrapper(std::move(value));
+  }
+  
+  // pragma MARK: std::shared_ptr<Promise<AudioProbe>>
+  /**
+   * Specialized version of `std::shared_ptr<Promise<AudioProbe>>`.
+   */
+  using std__shared_ptr_Promise_AudioProbe__ = std::shared_ptr<Promise<AudioProbe>>;
+  inline std::shared_ptr<Promise<AudioProbe>> create_std__shared_ptr_Promise_AudioProbe__() noexcept {
+    return Promise<AudioProbe>::create();
+  }
+  inline PromiseHolder<AudioProbe> wrap_std__shared_ptr_Promise_AudioProbe__(std::shared_ptr<Promise<AudioProbe>> promise) noexcept {
+    return PromiseHolder<AudioProbe>(std::move(promise));
+  }
+  
+  // pragma MARK: std::function<void(const AudioProbe& /* result */)>
+  /**
+   * Specialized version of `std::function<void(const AudioProbe&)>`.
+   */
+  using Func_void_AudioProbe = std::function<void(const AudioProbe& /* result */)>;
+  /**
+   * Wrapper class for a `std::function<void(const AudioProbe& / * result * /)>`, this can be used from Swift.
+   */
+  class Func_void_AudioProbe_Wrapper final {
+  public:
+    explicit Func_void_AudioProbe_Wrapper(std::function<void(const AudioProbe& /* result */)>&& func): _function(std::make_unique<std::function<void(const AudioProbe& /* result */)>>(std::move(func))) {}
+    inline void call(AudioProbe result) const noexcept {
+      _function->operator()(result);
+    }
+  private:
+    std::unique_ptr<std::function<void(const AudioProbe& /* result */)>> _function;
+  } SWIFT_NONCOPYABLE;
+  Func_void_AudioProbe create_Func_void_AudioProbe(void* NON_NULL swiftClosureWrapper) noexcept;
+  inline Func_void_AudioProbe_Wrapper wrap_Func_void_AudioProbe(Func_void_AudioProbe value) noexcept {
+    return Func_void_AudioProbe_Wrapper(std::move(value));
+  }
+  
+  // pragma MARK: std::shared_ptr<Promise<CompressResult>>
+  /**
+   * Specialized version of `std::shared_ptr<Promise<CompressResult>>`.
+   */
+  using std__shared_ptr_Promise_CompressResult__ = std::shared_ptr<Promise<CompressResult>>;
+  inline std::shared_ptr<Promise<CompressResult>> create_std__shared_ptr_Promise_CompressResult__() noexcept {
+    return Promise<CompressResult>::create();
+  }
+  inline PromiseHolder<CompressResult> wrap_std__shared_ptr_Promise_CompressResult__(std::shared_ptr<Promise<CompressResult>> promise) noexcept {
+    return PromiseHolder<CompressResult>(std::move(promise));
+  }
+  
+  // pragma MARK: std::function<void(const CompressResult& /* result */)>
+  /**
+   * Specialized version of `std::function<void(const CompressResult&)>`.
+   */
+  using Func_void_CompressResult = std::function<void(const CompressResult& /* result */)>;
+  /**
+   * Wrapper class for a `std::function<void(const CompressResult& / * result * /)>`, this can be used from Swift.
+   */
+  class Func_void_CompressResult_Wrapper final {
+  public:
+    explicit Func_void_CompressResult_Wrapper(std::function<void(const CompressResult& /* result */)>&& func): _function(std::make_unique<std::function<void(const CompressResult& /* result */)>>(std::move(func))) {}
+    inline void call(CompressResult result) const noexcept {
+      _function->operator()(result);
+    }
+  private:
+    std::unique_ptr<std::function<void(const CompressResult& /* result */)>> _function;
+  } SWIFT_NONCOPYABLE;
+  Func_void_CompressResult create_Func_void_CompressResult(void* NON_NULL swiftClosureWrapper) noexcept;
+  inline Func_void_CompressResult_Wrapper wrap_Func_void_CompressResult(Func_void_CompressResult value) noexcept {
+    return Func_void_CompressResult_Wrapper(std::move(value));
+  }
+  
+  // pragma MARK: std::optional<ImageFormat>
+  /**
+   * Specialized version of `std::optional<ImageFormat>`.
+   */
+  using std__optional_ImageFormat_ = std::optional<ImageFormat>;
+  inline std::optional<ImageFormat> create_std__optional_ImageFormat_(const ImageFormat& value) noexcept {
+    return std::optional<ImageFormat>(value);
+  }
+  inline bool has_value_std__optional_ImageFormat_(const std::optional<ImageFormat>& optional) noexcept {
+    return optional.has_value();
+  }
+  inline ImageFormat get_std__optional_ImageFormat_(const std::optional<ImageFormat>& optional) noexcept {
+    return optional.value();
+  }
+  
+  // pragma MARK: std::optional<bool>
+  /**
+   * Specialized version of `std::optional<bool>`.
+   */
+  using std__optional_bool_ = std::optional<bool>;
+  inline std::optional<bool> create_std__optional_bool_(const bool& value) noexcept {
+    return std::optional<bool>(value);
+  }
+  inline bool has_value_std__optional_bool_(const std::optional<bool>& optional) noexcept {
+    return optional.has_value();
+  }
+  inline bool get_std__optional_bool_(const std::optional<bool>& optional) noexcept {
+    return optional.value();
+  }
+  
+  // pragma MARK: std::optional<VideoCodec>
+  /**
+   * Specialized version of `std::optional<VideoCodec>`.
+   */
+  using std__optional_VideoCodec_ = std::optional<VideoCodec>;
+  inline std::optional<VideoCodec> create_std__optional_VideoCodec_(const VideoCodec& value) noexcept {
+    return std::optional<VideoCodec>(value);
+  }
+  inline bool has_value_std__optional_VideoCodec_(const std::optional<VideoCodec>& optional) noexcept {
+    return optional.has_value();
+  }
+  inline VideoCodec get_std__optional_VideoCodec_(const std::optional<VideoCodec>& optional) noexcept {
+    return optional.value();
+  }
+  
+  // pragma MARK: std::optional<VideoContainer>
+  /**
+   * Specialized version of `std::optional<VideoContainer>`.
+   */
+  using std__optional_VideoContainer_ = std::optional<VideoContainer>;
+  inline std::optional<VideoContainer> create_std__optional_VideoContainer_(const VideoContainer& value) noexcept {
+    return std::optional<VideoContainer>(value);
+  }
+  inline bool has_value_std__optional_VideoContainer_(const std::optional<VideoContainer>& optional) noexcept {
+    return optional.has_value();
+  }
+  inline VideoContainer get_std__optional_VideoContainer_(const std::optional<VideoContainer>& optional) noexcept {
+    return optional.value();
+  }
+  
+  // pragma MARK: std::function<void(double /* fraction */)>
+  /**
+   * Specialized version of `std::function<void(double)>`.
+   */
+  using Func_void_double = std::function<void(double /* fraction */)>;
+  /**
+   * Wrapper class for a `std::function<void(double / * fraction * /)>`, this can be used from Swift.
+   */
+  class Func_void_double_Wrapper final {
+  public:
+    explicit Func_void_double_Wrapper(std::function<void(double /* fraction */)>&& func): _function(std::make_unique<std::function<void(double /* fraction */)>>(std::move(func))) {}
+    inline void call(double fraction) const noexcept {
+      _function->operator()(fraction);
+    }
+  private:
+    std::unique_ptr<std::function<void(double /* fraction */)>> _function;
+  } SWIFT_NONCOPYABLE;
+  Func_void_double create_Func_void_double(void* NON_NULL swiftClosureWrapper) noexcept;
+  inline Func_void_double_Wrapper wrap_Func_void_double(Func_void_double value) noexcept {
+    return Func_void_double_Wrapper(std::move(value));
+  }
+  
+  // pragma MARK: std::optional<std::function<void(double /* fraction */)>>
+  /**
+   * Specialized version of `std::optional<std::function<void(double / * fraction * /)>>`.
+   */
+  using std__optional_std__function_void_double____fraction______ = std::optional<std::function<void(double /* fraction */)>>;
+  inline std::optional<std::function<void(double /* fraction */)>> create_std__optional_std__function_void_double____fraction______(const std::function<void(double /* fraction */)>& value) noexcept {
+    return std::optional<std::function<void(double /* fraction */)>>(value);
+  }
+  inline bool has_value_std__optional_std__function_void_double____fraction______(const std::optional<std::function<void(double /* fraction */)>>& optional) noexcept {
+    return optional.has_value();
+  }
+  inline std::function<void(double /* fraction */)> get_std__optional_std__function_void_double____fraction______(const std::optional<std::function<void(double /* fraction */)>>& optional) noexcept {
+    return optional.value();
+  }
+  
+  // pragma MARK: std::optional<AudioCodec>
+  /**
+   * Specialized version of `std::optional<AudioCodec>`.
+   */
+  using std__optional_AudioCodec_ = std::optional<AudioCodec>;
+  inline std::optional<AudioCodec> create_std__optional_AudioCodec_(const AudioCodec& value) noexcept {
+    return std::optional<AudioCodec>(value);
+  }
+  inline bool has_value_std__optional_AudioCodec_(const std::optional<AudioCodec>& optional) noexcept {
+    return optional.has_value();
+  }
+  inline AudioCodec get_std__optional_AudioCodec_(const std::optional<AudioCodec>& optional) noexcept {
+    return optional.value();
+  }
+  
+  // pragma MARK: std::shared_ptr<Promise<void>>
+  /**
+   * Specialized version of `std::shared_ptr<Promise<void>>`.
+   */
+  using std__shared_ptr_Promise_void__ = std::shared_ptr<Promise<void>>;
+  inline std::shared_ptr<Promise<void>> create_std__shared_ptr_Promise_void__() noexcept {
+    return Promise<void>::create();
+  }
+  inline PromiseHolder<void> wrap_std__shared_ptr_Promise_void__(std::shared_ptr<Promise<void>> promise) noexcept {
+    return PromiseHolder<void>(std::move(promise));
+  }
+  
+  // pragma MARK: std::function<void()>
+  /**
+   * Specialized version of `std::function<void()>`.
+   */
+  using Func_void = std::function<void()>;
+  /**
+   * Wrapper class for a `std::function<void()>`, this can be used from Swift.
+   */
+  class Func_void_Wrapper final {
+  public:
+    explicit Func_void_Wrapper(std::function<void()>&& func): _function(std::make_unique<std::function<void()>>(std::move(func))) {}
+    inline void call() const noexcept {
+      _function->operator()();
+    }
+  private:
+    std::unique_ptr<std::function<void()>> _function;
+  } SWIFT_NONCOPYABLE;
+  Func_void create_Func_void(void* NON_NULL swiftClosureWrapper) noexcept;
+  inline Func_void_Wrapper wrap_Func_void(Func_void value) noexcept {
+    return Func_void_Wrapper(std::move(value));
+  }
+  
+  // pragma MARK: std::shared_ptr<HybridMediaSpec>
+  /**
+   * Specialized version of `std::shared_ptr<HybridMediaSpec>`.
+   */
+  using std__shared_ptr_HybridMediaSpec_ = std::shared_ptr<HybridMediaSpec>;
+  std::shared_ptr<HybridMediaSpec> create_std__shared_ptr_HybridMediaSpec_(void* NON_NULL swiftUnsafePointer) noexcept;
+  void* NON_NULL get_std__shared_ptr_HybridMediaSpec_(std__shared_ptr_HybridMediaSpec_ cppType);
+  
+  // pragma MARK: std::weak_ptr<HybridMediaSpec>
+  using std__weak_ptr_HybridMediaSpec_ = std::weak_ptr<HybridMediaSpec>;
+  inline std__weak_ptr_HybridMediaSpec_ weakify_std__shared_ptr_HybridMediaSpec_(const std::shared_ptr<HybridMediaSpec>& strong) noexcept { return strong; }
+  
+  // pragma MARK: Result<std::shared_ptr<Promise<ImageProbe>>>
+  using Result_std__shared_ptr_Promise_ImageProbe___ = Result<std::shared_ptr<Promise<ImageProbe>>>;
+  inline Result_std__shared_ptr_Promise_ImageProbe___ create_Result_std__shared_ptr_Promise_ImageProbe___(const std::shared_ptr<Promise<ImageProbe>>& value) noexcept {
+    return Result<std::shared_ptr<Promise<ImageProbe>>>::withValue(value);
+  }
+  inline Result_std__shared_ptr_Promise_ImageProbe___ create_Result_std__shared_ptr_Promise_ImageProbe___(const std::exception_ptr& error) noexcept {
+    return Result<std::shared_ptr<Promise<ImageProbe>>>::withError(error);
+  }
+  
+  // pragma MARK: Result<std::shared_ptr<Promise<VideoProbe>>>
+  using Result_std__shared_ptr_Promise_VideoProbe___ = Result<std::shared_ptr<Promise<VideoProbe>>>;
+  inline Result_std__shared_ptr_Promise_VideoProbe___ create_Result_std__shared_ptr_Promise_VideoProbe___(const std::shared_ptr<Promise<VideoProbe>>& value) noexcept {
+    return Result<std::shared_ptr<Promise<VideoProbe>>>::withValue(value);
+  }
+  inline Result_std__shared_ptr_Promise_VideoProbe___ create_Result_std__shared_ptr_Promise_VideoProbe___(const std::exception_ptr& error) noexcept {
+    return Result<std::shared_ptr<Promise<VideoProbe>>>::withError(error);
+  }
+  
+  // pragma MARK: Result<std::shared_ptr<Promise<AudioProbe>>>
+  using Result_std__shared_ptr_Promise_AudioProbe___ = Result<std::shared_ptr<Promise<AudioProbe>>>;
+  inline Result_std__shared_ptr_Promise_AudioProbe___ create_Result_std__shared_ptr_Promise_AudioProbe___(const std::shared_ptr<Promise<AudioProbe>>& value) noexcept {
+    return Result<std::shared_ptr<Promise<AudioProbe>>>::withValue(value);
+  }
+  inline Result_std__shared_ptr_Promise_AudioProbe___ create_Result_std__shared_ptr_Promise_AudioProbe___(const std::exception_ptr& error) noexcept {
+    return Result<std::shared_ptr<Promise<AudioProbe>>>::withError(error);
+  }
+  
+  // pragma MARK: Result<std::shared_ptr<Promise<CompressResult>>>
+  using Result_std__shared_ptr_Promise_CompressResult___ = Result<std::shared_ptr<Promise<CompressResult>>>;
+  inline Result_std__shared_ptr_Promise_CompressResult___ create_Result_std__shared_ptr_Promise_CompressResult___(const std::shared_ptr<Promise<CompressResult>>& value) noexcept {
+    return Result<std::shared_ptr<Promise<CompressResult>>>::withValue(value);
+  }
+  inline Result_std__shared_ptr_Promise_CompressResult___ create_Result_std__shared_ptr_Promise_CompressResult___(const std::exception_ptr& error) noexcept {
+    return Result<std::shared_ptr<Promise<CompressResult>>>::withError(error);
+  }
+  
+  // pragma MARK: Result<std::shared_ptr<Promise<void>>>
+  using Result_std__shared_ptr_Promise_void___ = Result<std::shared_ptr<Promise<void>>>;
+  inline Result_std__shared_ptr_Promise_void___ create_Result_std__shared_ptr_Promise_void___(const std::shared_ptr<Promise<void>>& value) noexcept {
+    return Result<std::shared_ptr<Promise<void>>>::withValue(value);
+  }
+  inline Result_std__shared_ptr_Promise_void___ create_Result_std__shared_ptr_Promise_void___(const std::exception_ptr& error) noexcept {
+    return Result<std::shared_ptr<Promise<void>>>::withError(error);
+  }
+  
+  // pragma MARK: Result<bool>
+  using Result_bool_ = Result<bool>;
+  inline Result_bool_ create_Result_bool_(bool value) noexcept {
+    return Result<bool>::withValue(std::move(value));
+  }
+  inline Result_bool_ create_Result_bool_(const std::exception_ptr& error) noexcept {
+    return Result<bool>::withError(error);
   }
 
-} // namespace margelo::nitro::nitromedia::bridge::swift
+} // namespace margelo::nitro::media::bridge::swift

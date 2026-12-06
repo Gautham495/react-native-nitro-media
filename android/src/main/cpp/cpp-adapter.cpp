@@ -1,11 +1,9 @@
 #include <jni.h>
-#include "nitromediaOnLoad.hpp"
-
 #include <fbjni/fbjni.h>
-
+#include "NitroMediaOnLoad.hpp"
 
 JNIEXPORT jint JNICALL JNI_OnLoad(JavaVM* vm, void*) {
   return facebook::jni::initialize(vm, []() {
-    margelo::nitro::nitromedia::registerAllNatives();
+    margelo::nitro::media::registerAllNatives();
   });
 }

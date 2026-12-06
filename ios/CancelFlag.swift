@@ -1,0 +1,20 @@
+import Foundation
+
+/// A thread-safe "please stop" flag shared between the JS-facing cancel
+/// call and the encode loop that polls it.
+final class CancelFlag: @unchecked Sendable {
+    private let lock = NSLock()
+    private var cancelled = false
+
+    var isCancelled: Bool {
+        lock.lock()
+        defer { lock.unlock() }
+        return cancelled
+    }
+
+    func cancel() {
+        lock.lock()
+        cancelled = true
+        lock.unlock()
+    }
+}

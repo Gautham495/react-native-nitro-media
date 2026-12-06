@@ -1,23 +1,24 @@
 {
-  "cxxNamespace": ["nitromedia"],
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["media"],
   "ios": {
     "iosModuleName": "NitroMedia"
   },
   "android": {
-    "androidNamespace": ["nitromedia"],
-    "androidCxxLibName": "nitromedia"
+    "androidNamespace": ["media"],
+    "androidCxxLibName": "NitroMedia"
   },
   "autolinking": {
-    "NitroMedia": {
+    "Media": {
       "ios": {
         "language": "swift",
-        "implementationClassName": "NitroMedia"
+        "implementationClassName": "HybridMedia"
       },
       "android": {
         "language": "kotlin",
-        "implementationClassName": "NitroMedia"
+        "implementationClassName": "HybridMedia"
       }
     }
   },
-  "ignorePaths": ["node_modules"]
+  "ignorePaths": ["**/node_modules"]
 }
