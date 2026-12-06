@@ -3,7 +3,7 @@ PODS:
   - hermes-engine (250829098.0.16):
     - hermes-engine/Pre-built (= 250829098.0.16)
   - hermes-engine/Pre-built (250829098.0.16)
-  - NitroMedia (1.0.0):
+  - NitroMedia (1.0.2):
     - hermes-engine
     - NitroModules
     - RCTRequired
@@ -2282,7 +2282,7 @@ EXTERNAL SOURCES:
 SPEC CHECKSUMS:
   FBLazyVector: 3c3be9a019176b5699455f7f66c5444b78a411c6
   hermes-engine: 0df8d2e1604baedafdccc8bc325d19442771c097
-  NitroMedia: c89b8bfc28acdf19d07ae6d1fb0b6198ab637833
+  NitroMedia: 1225c7248154e62c8b4b8e1e8618f273826ac041
   NitroModules: 5cd4cd681ddfbf7023b720bb042ff06345acce76
   RCTDeprecation: bccb6545c26db881ecddfd83a3f9ea82aba1605f
   RCTRequired: b2f74764d596fc0051f00fee94b49bf41a6f7f5a
@@ -2364,4 +2364,4 @@ SPEC CHECKSUMS:
 
 PODFILE CHECKSUM: 18b8bccf3dc7f6378d28c08df9bd88f835b8f5b1
 
-COCOAPODS: 1.17.0
+COCOAPODS: 1.15.2

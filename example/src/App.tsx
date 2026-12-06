@@ -1,5 +1,6 @@
-import { useRef, useState } from 'react';
+import React, { useRef, useState } from 'react';
 import {
+  ActivityIndicator,
   Image,
   Platform,
   Pressable,
@@ -15,6 +16,22 @@ import {
   SafeAreaProvider,
   useSafeAreaInsets,
 } from 'react-native-safe-area-context';
+import {
+  Check,
+  ChevronRight,
+  CircleAlert,
+  Download,
+  FileImage,
+  Film,
+  Images,
+  MapPin,
+  MapPinOff,
+  Minimize2,
+  Music,
+  Video,
+  X,
+} from 'lucide-react-native';
+import type { LucideIcon } from 'lucide-react-native';
 import { Media } from 'react-native-nitro-media';
 import type { GpsInfo } from 'react-native-nitro-media';
 
@@ -35,6 +52,8 @@ type Sample = {
   title: string;
   detail: string;
   fileName: string;
+  icon: LucideIcon;
+  hasGps: boolean;
   // A web address, or a file bundled with the app (served by Metro in a debug build).
   source: { url: string } | { asset: number };
 };
@@ -47,6 +66,8 @@ type Sample = {
 const SAMPLES: Sample[] = [
   {
     id: 'photo-gps',
+    icon: MapPin,
+    hasGps: true,
     kind: 'image',
     title: 'Photo with GPS',
     detail: 'Nikon P6000, 640 × 480, 43.467 N 11.885 E',
@@ -57,6 +78,8 @@ const SAMPLES: Sample[] = [
   },
   {
     id: 'photo-plain',
+    icon: FileImage,
+    hasGps: false,
     kind: 'image',
     title: 'Photo without GPS',
     detail: 'Canon 40D, small, EXIF but no location',
@@ -67,6 +90,8 @@ const SAMPLES: Sample[] = [
   },
   {
     id: 'video-gps',
+    icon: MapPin,
+    hasGps: true,
     kind: 'video',
     title: 'Video with GPS',
     detail: 'Bundled test pattern, 1080p, 8 s, with sound',
@@ -75,6 +100,8 @@ const SAMPLES: Sample[] = [
   },
   {
     id: 'video-plain',
+    icon: Film,
+    hasGps: false,
     kind: 'video',
     title: 'Video without GPS',
     detail: 'Big Buck Bunny, 1080p, 10 s, no sound',
@@ -85,7 +112,7 @@ const SAMPLES: Sample[] = [
   },
 ];
 
-type Chosen = { kind: Kind; uri: string; name: string };
+type Chosen = { kind: Kind; uri: string; name: string; hasAudio: boolean };
 
 type Line = { label: string; before: string; after: string };
 
@@ -94,7 +121,9 @@ type Job = {
   kind: Kind;
   title: string;
   detail: string;
+  icon: LucideIcon;
   needsMp3?: boolean;
+  needsAudio?: boolean;
   run: (
     input: string,
     onProgress: (fraction: number) => void
@@ -132,6 +161,24 @@ function saved(before: number, after: number): string {
   return `${(100 - (after / before) * 100).toFixed(0)} % smaller`;
 }
 
+// Native errors arrive with a class name and a stack trace attached.
+// Only the first line, without the class name, is worth showing.
+function readable(error: unknown): string {
+  const firstLine = String(error).split('\n')[0] ?? '';
+  return firstLine
+    .replace(/^Error: /, '')
+    .replace(/^[\w.$]+(Exception|Error)[\w$]*: /, '');
+}
+
+// Whether a file has a sound track. Images never do.
+async function soundTrack(kind: Kind, uri: string): Promise<boolean> {
+  if (kind === 'image') {
+    return false;
+  }
+  const probe = await Media.video.probe(uri);
+  return probe.hasAudio;
+}
+
 // ---------- getting a file onto the device ----------
 
 async function download(url: string, fileName: string): Promise<string> {
@@ -149,15 +196,18 @@ async function fetchSample(sample: Sample): Promise<string> {
   if ('url' in sample.source) {
     return download(sample.source.url, sample.fileName);
   }
-
   // A bundled file. In a debug build Metro serves it over http, so it is
   // downloaded like the others. In an iOS release build it is already a file.
   const uri = Image.resolveAssetSource(sample.source.asset)?.uri;
-
-  if (uri?.startsWith('http')) {
+  if (!uri) {
+    throw new Error(
+      'The bundled sample video could not be found. Copy the samples folder next to App.tsx.'
+    );
+  }
+  if (uri.startsWith('http')) {
     return download(uri, sample.fileName);
   }
-  if (uri?.startsWith('file://')) {
+  if (uri.startsWith('file://')) {
     return uri;
   }
   throw new Error(
@@ -318,6 +368,7 @@ async function audioJob(
 const JOBS: Job[] = [
   {
     id: 'image-jpeg',
+    icon: Minimize2,
     kind: 'image',
     title: 'Compress to JPEG',
     detail: 'Quality 70, long edge 1920, metadata kept',
@@ -325,6 +376,7 @@ const JOBS: Job[] = [
   },
   {
     id: 'image-nogps',
+    icon: MapPinOff,
     kind: 'image',
     title: 'Compress and remove GPS',
     detail: 'Same, with the location dropped',
@@ -332,6 +384,7 @@ const JOBS: Job[] = [
   },
   {
     id: 'video-h264',
+    icon: Film,
     kind: 'video',
     title: 'Video to H.264 720p',
     detail: '2 Mbit/s, 30 fps',
@@ -340,6 +393,7 @@ const JOBS: Job[] = [
   },
   {
     id: 'video-hevc',
+    icon: Film,
     kind: 'video',
     title: 'Video to HEVC 1080p',
     detail: '3 Mbit/s, 30 fps',
@@ -348,6 +402,8 @@ const JOBS: Job[] = [
   },
   {
     id: 'audio-aac',
+    needsAudio: true,
+    icon: Music,
     kind: 'video',
     title: 'Sound track to AAC',
     detail: '64 kbit/s mono .m4a',
@@ -356,6 +412,8 @@ const JOBS: Job[] = [
   },
   {
     id: 'audio-mp3',
+    needsAudio: true,
+    icon: Music,
     kind: 'video',
     title: 'Sound track to MP3',
     detail: mp3Available
@@ -388,6 +446,8 @@ function Screen() {
   const [lines, setLines] = useState<Line[]>([]);
   const [resultTitle, setResultTitle] = useState('');
   const running = useRef<string | null>(null);
+  const [loadingId, setLoadingId] = useState<string | null>(null);
+  const [runningId, setRunningId] = useState<string | null>(null);
 
   const say = (text: string, isError = false) => {
     setMessage(text);
@@ -405,16 +465,19 @@ function Screen() {
       return;
     }
     setBusy(true);
+    setLoadingId(sample.id);
     reset();
-    say(`Getting "${sample.title}"...`);
+    say(`Downloading "${sample.title}"...`);
     try {
       const uri = await fetchSample(sample);
-      setChosen({ kind: sample.kind, uri, name: sample.title });
+      const hasAudio = await soundTrack(sample.kind, uri);
+      setChosen({ kind: sample.kind, uri, name: sample.title, hasAudio });
       setChosenId(sample.id);
       say(`Ready: ${sample.title}`);
     } catch (error) {
-      say(String(error), true);
+      say(readable(error), true);
     } finally {
+      setLoadingId(null);
       setBusy(false);
     }
   };
@@ -439,13 +502,19 @@ function Screen() {
       return;
     }
     reset();
-    setChosen({
-      kind,
-      uri: asset.uri,
-      name: asset.fileName ?? 'file from library',
-    });
-    setChosenId(`library-${kind}`);
-    say(`Ready: ${asset.fileName ?? 'file from library'}`);
+    try {
+      const hasAudio = await soundTrack(kind, asset.uri);
+      setChosen({
+        kind,
+        uri: asset.uri,
+        name: asset.fileName ?? 'file from library',
+        hasAudio,
+      });
+      setChosenId(`library-${kind}`);
+      say(`Ready: ${asset.fileName ?? 'file from library'}`);
+    } catch (error) {
+      say(readable(error), true);
+    }
   };
 
   const start = async (job: Job) => {
@@ -456,6 +525,7 @@ function Screen() {
     reset();
     say(`${job.title}...`);
     running.current = job.id;
+    setRunningId(job.id);
     try {
       const output = await job.run(chosen.uri, setProgress);
       setLines(output);
@@ -463,9 +533,10 @@ function Screen() {
       setProgress(1);
       say(`${job.title}: done`);
     } catch (error) {
-      say(`${job.title}: ${String(error)}`, true);
+      say(`${job.title}: ${readable(error)}`, true);
     } finally {
       running.current = null;
+      setRunningId(null);
       setBusy(false);
     }
   };
@@ -496,7 +567,15 @@ function Screen() {
               key={sample.id}
               title={sample.title}
               detail={sample.detail}
-              mark={chosenId === sample.id ? '✓' : ''}
+              icon={sample.icon}
+              tint={sample.hasGps ? GREEN : BLUE}
+              state={
+                loadingId === sample.id
+                  ? 'loading'
+                  : chosenId === sample.id
+                    ? 'chosen'
+                    : 'download'
+              }
               disabled={busy}
               onPress={() => loadSample(sample)}
             />
@@ -504,14 +583,18 @@ function Screen() {
           <Row
             title="Photo from library"
             detail="Your own photo"
-            mark={chosenId === 'library-image' ? '✓' : ''}
+            icon={Images}
+            tint={BLUE}
+            state={chosenId === 'library-image' ? 'chosen' : 'open'}
             disabled={busy}
             onPress={() => pick('image')}
           />
           <Row
             title="Video from library"
             detail="Your own video"
-            mark={chosenId === 'library-video' ? '✓' : ''}
+            icon={Video}
+            tint={BLUE}
+            state={chosenId === 'library-video' ? 'chosen' : 'open'}
             disabled={busy}
             onPress={() => pick('video')}
             last
@@ -524,12 +607,19 @@ function Screen() {
             <Row
               key={job.id}
               title={job.title}
-              detail={job.detail}
-              mark="›"
+              detail={
+                job.needsAudio && chosen?.kind === 'video' && !chosen.hasAudio
+                  ? 'This video has no sound track'
+                  : job.detail
+              }
+              icon={job.icon}
+              tint={ORANGE}
+              state={runningId === job.id ? 'loading' : 'open'}
               disabled={
                 busy ||
                 chosen?.kind !== job.kind ||
-                (job.needsMp3 === true && !mp3Available)
+                (job.needsMp3 === true && !mp3Available) ||
+                (job.needsAudio === true && !chosen.hasAudio)
               }
               onPress={() => start(job)}
               last={index === JOBS.length - 1}
@@ -540,12 +630,18 @@ function Screen() {
         <Header text="Status" />
         <View style={styles.group}>
           <View style={styles.statusBox}>
-            <Text
-              style={[styles.status, failed ? styles.statusFailed : null]}
-              selectable
-            >
-              {message}
-            </Text>
+            <View style={styles.statusLine}>
+              {loadingId || runningId ? (
+                <ActivityIndicator size="small" color={INK} />
+              ) : null}
+              {failed ? <CircleAlert size={18} color={RED} /> : null}
+              <Text
+                style={[styles.status, failed ? styles.statusFailed : null]}
+                selectable
+              >
+                {message}
+              </Text>
+            </View>
             <View style={styles.track}>
               <View
                 style={[
@@ -555,7 +651,8 @@ function Screen() {
               />
             </View>
             {busy && running.current && !running.current.startsWith('image') ? (
-              <Pressable onPress={cancel} hitSlop={8}>
+              <Pressable onPress={cancel} hitSlop={8} style={styles.cancelRow}>
+                <X size={16} color={RED} />
                 <Text style={styles.cancel}>Cancel</Text>
               </Pressable>
             ) : null}
@@ -594,14 +691,21 @@ function Header(props: { text: string }) {
   return <Text style={styles.header}>{props.text.toUpperCase()}</Text>;
 }
 
+type RowState = 'download' | 'open' | 'chosen' | 'loading';
+
 function Row(props: {
   title: string;
   detail: string;
-  mark: string;
+  icon: LucideIcon;
+  tint: string;
+  state: RowState;
   disabled: boolean;
   onPress: () => void;
   last?: boolean;
 }) {
+  const Icon = props.icon;
+  // A row that is working stays at full strength while the others dim.
+  const dim = props.disabled && props.state !== 'loading';
   return (
     <Pressable
       onPress={props.onPress}
@@ -612,17 +716,36 @@ function Row(props: {
         pressed ? styles.rowPressed : null,
       ]}
     >
+      <View
+        style={[
+          styles.tile,
+          { backgroundColor: dim ? '#f0f0f0' : `${props.tint}1f` },
+        ]}
+      >
+        <Icon size={18} color={dim ? FAINT : props.tint} strokeWidth={2} />
+      </View>
       <View style={styles.rowText}>
-        <Text style={[styles.rowTitle, props.disabled ? styles.dim : null]}>
+        <Text style={[styles.rowTitle, dim ? styles.dim : null]}>
           {props.title}
         </Text>
-        <Text style={[styles.rowDetail, props.disabled ? styles.dim : null]}>
-          {props.detail}
+        <Text style={[styles.rowDetail, dim ? styles.dim : null]}>
+          {props.state === 'loading' ? 'Working...' : props.detail}
         </Text>
       </View>
-      <Text style={[styles.rowMark, props.disabled ? styles.dim : null]}>
-        {props.mark}
-      </Text>
+      <View style={styles.rowMark}>
+        {props.state === 'loading' ? (
+          <ActivityIndicator size="small" color={INK} />
+        ) : null}
+        {props.state === 'chosen' ? (
+          <Check size={20} color={GREEN} strokeWidth={2.5} />
+        ) : null}
+        {props.state === 'download' ? (
+          <Download size={18} color={dim ? FAINT : GREY} />
+        ) : null}
+        {props.state === 'open' ? (
+          <ChevronRight size={20} color={dim ? FAINT : GREY} />
+        ) : null}
+      </View>
     </Pressable>
   );
 }
@@ -630,6 +753,11 @@ function Row(props: {
 const INK = '#111111';
 const GREY = '#6b6b6b';
 const LINE = '#dcdcdc';
+const FAINT = '#b5b5b5';
+const GREEN = '#1a8f4c';
+const BLUE = '#2563c9';
+const ORANGE = '#c2570c';
+const RED = '#b00020';
 const mono = Platform.select({ ios: 'Menlo', default: 'monospace' });
 
 const styles = StyleSheet.create({
@@ -666,17 +794,32 @@ const styles = StyleSheet.create({
     borderBottomColor: LINE,
   },
   rowPressed: { backgroundColor: '#f2f2f2' },
+  tile: {
+    width: 32,
+    height: 32,
+    borderRadius: 8,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 12,
+  },
   rowText: { flex: 1 },
   rowTitle: { color: INK, fontSize: 16 },
   rowDetail: { color: GREY, fontSize: 13, marginTop: 1 },
-  rowMark: { color: INK, fontSize: 18, width: 22, textAlign: 'right' },
-  dim: { color: '#b5b5b5' },
+  rowMark: { width: 28, alignItems: 'flex-end' },
+  dim: { color: FAINT },
   statusBox: { paddingVertical: 12, paddingHorizontal: 20 },
-  status: { color: INK, fontSize: 14 },
-  statusFailed: { color: '#b00020' },
+  statusLine: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  status: { color: INK, fontSize: 14, flex: 1 },
+  statusFailed: { color: RED },
   track: { height: 2, backgroundColor: '#e6e6e6', marginTop: 10 },
   fill: { height: 2, backgroundColor: INK },
-  cancel: { color: '#b00020', fontSize: 15, marginTop: 12 },
+  cancelRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    marginTop: 12,
+  },
+  cancel: { color: RED, fontSize: 15 },
   tableRow: {
     flexDirection: 'row',
     paddingVertical: 7,
